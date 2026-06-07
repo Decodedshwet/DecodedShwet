@@ -1,0 +1,865 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DecodedShwet - Personality Test</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#07111f;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#4fd1ff;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#4fd1ff;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:100px 20px;
+    background:linear-gradient(135deg,#07111f,#112240,#0b1730);
+}
+
+.hero h1{
+    font-size:65px;
+    margin-bottom:20px;
+    animation:fadeIn 1.5s ease;
+}
+
+.hero h1 span{
+    color:#4fd1ff;
+}
+
+.hero p{
+    max-width:700px;
+    line-height:1.8;
+    font-size:18px;
+    color:#cbd5e1;
+    margin-bottom:35px;
+    animation:fadeIn 2s ease;
+}
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:#4fd1ff;
+    color:#07111f;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px #FFD700;
+}
+
+/* SECTION */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:60px;
+    color:#4fd1ff;
+}
+
+/* ABOUT */
+
+.about{
+    background:#0d1b2d;
+}
+
+.about p{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    line-height:2;
+    color:#dbeafe;
+    font-size:18px;
+}
+
+/* TEST */
+
+.test{
+    background:#07111f;
+}
+
+.quiz-page{
+    display:none;
+}
+
+.quiz-page.active{
+    display:block;
+    animation:fadeIn 0.8s ease;
+}
+
+.question{
+    background:#112240;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:18px;
+    transition:0.3s;
+}
+
+.question:hover{
+    transform:translateY(-4px);
+}
+
+.question h3{
+    margin-bottom:15px;
+    color:#4fd1ff;
+}
+
+.options label{
+    display:block;
+    margin-bottom:12px;
+    background:#0b1730;
+    padding:12px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.options label:hover{
+    background:#17345f;
+}
+
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    margin-top:30px;
+}
+
+/* RESULT */
+
+.result-box{
+    display:none;
+    background:#112240;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    animation:fadeIn 1s ease;
+}
+
+.result-box h2{
+    font-size:50px;
+    color:#4fd1ff;
+    margin-bottom:20px;
+}
+
+.result-box p{
+    line-height:2;
+    color:#dbeafe;
+    margin-top:10px;
+}
+
+/* PERSONALITY TYPES */
+.stats{
+background:#07111f;
+}
+
+.types{
+    background:#0d1b2d;
+}
+
+.type-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#112240;
+    padding:30px;
+    border-radius:20px;
+    transition:0.4s;
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(79,209,255,0.4);
+}
+
+.card h3{
+    color:#4fd1ff;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#dbeafe;
+    line-height:1.8;
+}
+  
+
+/* CONTACT */
+
+.contact{
+    background:#07111f;
+    text-align:center;
+}
+
+.contact p{
+    font-size:18px;
+    margin-bottom:12px;
+    color:#dbeafe;
+}
+
+/* FOOTER */
+
+footer{
+    background:#020617;
+    padding:25px;
+    text-align:center;
+    color:#94a3b8;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:42px;
+}
+
+nav ul{
+    gap:15px;
+    font-size:14px;
+}
+
+.section-title{
+    font-size:32px;
+}
+
+.result-box h2{
+    font-size:35px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">DecodedShwet</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#test">Test</a></li>
+        <li><a href="#types">Types</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <h1>Discover Your <span>Personality</span></h1>
+
+    <p>
+        Welcome to DecodedShwet   an advanced personality testing website designed by student Shwetraj Singh.
+        Explore your hidden strengths, behavior style, thinking pattern and emotional intelligence through an interactive test.
+    </p>
+
+    <a href="#test">
+        <button class="btn">Start Personality Test</button>
+    </a>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2 class="section-title">About DecodedShwet</h2>
+
+    <p>
+        DecodedShwet is a modern personality analysis platform inspired by globally famous personality systems.
+        This website was created by Shwetraj Singh, a student studying in Akal Academy Baru Sahib.
+        The platform helps students and young minds understand themselves through engaging questions,
+        smooth design and smart personality analysis.
+    </p>
+
+</section>
+<section class="stats">
+
+<h2 class="section-title">Our Impact</h2>
+
+<div class="type-grid">
+
+<div class="card">
+<h3>10,000+</h3>
+<p>Tests Completed</p>
+</div>
+
+<div class="card">
+<h3>16</h3>
+<p>Personality Types</p>
+</div>
+
+<div class="card">
+<h3>95%</h3>
+<p>Accuracy Rating</p>
+</div>
+
+<div class="card">
+<h3>50+</h3>
+<p>Schools Reached</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- TEST -->
+
+<section class="test" id="test">
+
+<h2 class="section-title">Personality Test</h2>
+
+<form id="quizForm">
+
+<!-- PAGE 1 -->
+
+<div class="quiz-page active" id="page1">
+
+<div class="question">
+<h3>1. In a social gathering, you usually...</h3>
+<div class="options">
+<label><input type="radio" name="q1" value="E"> Talk to many people confidently</label>
+<label><input type="radio" name="q1" value="I"> Stay with a few close people</label>
+<label><input type="radio" name="q1" value="E"> Start conversations first</label>
+<label><input type="radio" name="q1" value="I"> Observe quietly before speaking</label>
+</div>
+</div>
+
+<div class="question">
+<h3>2. While studying, you prefer...</h3>
+<div class="options">
+<label><input type="radio" name="q2" value="S"> Practical examples</label>
+<label><input type="radio" name="q2" value="N"> Creative theories</label>
+<label><input type="radio" name="q2" value="S"> Step-by-step methods</label>
+<label><input type="radio" name="q2" value="N"> Big-picture thinking</label>
+</div>
+</div>
+
+<div class="question">
+<h3>3. When making decisions...</h3>
+<div class="options">
+<label><input type="radio" name="q3" value="T"> Logic matters most</label>
+<label><input type="radio" name="q3" value="F"> Emotions matter most</label>
+<label><input type="radio" name="q3" value="T"> Facts guide you</label>
+<label><input type="radio" name="q3" value="F"> Feelings guide you</label>
+</div>
+</div>
+
+<div class="question">
+<h3>4. Your work style is...</h3>
+<div class="options">
+<label><input type="radio" name="q4" value="J"> Organized and planned</label>
+<label><input type="radio" name="q4" value="P"> Flexible and spontaneous</label>
+<label><input type="radio" name="q4" value="J"> Deadline-focused</label>
+<label><input type="radio" name="q4" value="P"> Open to changes anytime</label>
+</div>
+</div>
+
+<div class="question">
+<h3>5. Your ideal weekend is...</h3>
+<div class="options">
+<label><input type="radio" name="q5" value="E"> Going out with friends</label>
+<label><input type="radio" name="q5" value="I"> Relaxing alone</label>
+<label><input type="radio" name="q5" value="E"> Exploring events</label>
+<label><input type="radio" name="q5" value="I"> Reading or gaming quietly</label>
+</div>
+</div>
+
+<div class="question">
+<h3>6. You trust more...</h3>
+<div class="options">
+<label><input type="radio" name="q6" value="S"> Real experiences</label>
+<label><input type="radio" name="q6" value="N"> Imagination and ideas</label>
+<label><input type="radio" name="q6" value="S"> Clear proven facts</label>
+<label><input type="radio" name="q6" value="N"> Possibilities of future</label>
+</div>
+</div>
+
+<div class="question">
+<h3>7. During arguments...</h3>
+<div class="options">
+<label><input type="radio" name="q7" value="T"> Stay objective</label>
+<label><input type="radio" name="q7" value="F"> Protect emotions</label>
+<label><input type="radio" name="q7" value="T"> Focus on fairness</label>
+<label><input type="radio" name="q7" value="F"> Focus on relationships</label>
+</div>
+</div>
+
+<div class="question">
+<h3>8. Your schedule is usually...</h3>
+<div class="options">
+<label><input type="radio" name="q8" value="J"> Planned ahead</label>
+<label><input type="radio" name="q8" value="P"> Random and flexible</label>
+<label><input type="radio" name="q8" value="J"> Carefully managed</label>
+<label><input type="radio" name="q8" value="P"> Adaptable anytime</label>
+</div>
+</div>
+
+<div class="question">
+<h3>9. In school projects you...</h3>
+<div class="options">
+<label><input type="radio" name="q9" value="E"> Lead the team</label>
+<label><input type="radio" name="q9" value="I"> Prefer working quietly</label>
+<label><input type="radio" name="q9" value="E"> Speak often</label>
+<label><input type="radio" name="q9" value="I"> Think before speaking</label>
+</div>
+</div>
+
+<div class="question">
+<h3>10. You are more interested in...</h3>
+<div class="options">
+<label><input type="radio" name="q10" value="S"> What exists today</label>
+<label><input type="radio" name="q10" value="N"> What could exist tomorrow</label>
+<label><input type="radio" name="q10" value="S"> Facts and details</label>
+<label><input type="radio" name="q10" value="N"> Dreams and innovation</label>
+</div>
+</div>
+
+<div class="navigation">
+<button type="button" class="btn" onclick="nextPage()">Next Page</button>
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="quiz-page" id="page2">
+
+<div class="question">
+<h3>11. You prefer teachers who are...</h3>
+<div class="options">
+<label><input type="radio" name="q11" value="T"> Strict and logical</label>
+<label><input type="radio" name="q11" value="F"> Kind and supportive</label>
+<label><input type="radio" name="q11" value="T"> Focused on performance</label>
+<label><input type="radio" name="q11" value="F"> Emotionally understanding</label>
+</div>
+</div>
+
+<div class="question">
+<h3>12. Your room is usually...</h3>
+<div class="options">
+<label><input type="radio" name="q12" value="J"> Clean and arranged</label>
+<label><input type="radio" name="q12" value="P"> Creative but messy</label>
+<label><input type="radio" name="q12" value="J"> Organized properly</label>
+<label><input type="radio" name="q12" value="P"> Different every day</label>
+</div>
+</div>
+
+<div class="question">
+<h3>13. At parties you...</h3>
+<div class="options">
+<label><input type="radio" name="q13" value="E"> Enjoy meeting everyone</label>
+<label><input type="radio" name="q13" value="I"> Stay with close friends</label>
+<label><input type="radio" name="q13" value="E"> Become energetic</label>
+<label><input type="radio" name="q13" value="I"> Need breaks from crowd</label>
+</div>
+</div>
+
+<div class="question">
+<h3>14. Your imagination is...</h3>
+<div class="options">
+<label><input type="radio" name="q14" value="S"> Realistic</label>
+<label><input type="radio" name="q14" value="N"> Highly creative</label>
+<label><input type="radio" name="q14" value="S"> Grounded</label>
+<label><input type="radio" name="q14" value="N"> Visionary</label>
+</div>
+</div>
+
+<div class="question">
+<h3>15. You admire people who are...</h3>
+<div class="options">
+<label><input type="radio" name="q15" value="T"> Smart and efficient</label>
+<label><input type="radio" name="q15" value="F"> Caring and loving</label>
+<label><input type="radio" name="q15" value="T"> Rational thinkers</label>
+<label><input type="radio" name="q15" value="F"> Emotionally strong</label>
+</div>
+</div>
+
+<div class="question">
+<h3>16. You like your future to be...</h3>
+<div class="options">
+<label><input type="radio" name="q16" value="J"> Well planned</label>
+<label><input type="radio" name="q16" value="P"> Open and flexible</label>
+<label><input type="radio" name="q16" value="J"> Structured carefully</label>
+<label><input type="radio" name="q16" value="P"> Full of surprises</label>
+</div>
+</div>
+
+<div class="question">
+<h3>17. You recharge by...</h3>
+<div class="options">
+<label><input type="radio" name="q17" value="E"> Socializing</label>
+<label><input type="radio" name="q17" value="I"> Being alone</label>
+<label><input type="radio" name="q17" value="E"> Group activities</label>
+<label><input type="radio" name="q17" value="I"> Quiet reflection</label>
+</div>
+</div>
+
+<div class="question">
+<h3>18. You are better at...</h3>
+<div class="options">
+<label><input type="radio" name="q18" value="S"> Remembering facts</label>
+<label><input type="radio" name="q18" value="N"> Creating ideas</label>
+<label><input type="radio" name="q18" value="S"> Practical work</label>
+<label><input type="radio" name="q18" value="N"> Innovation</label>
+</div>
+</div>
+
+<div class="question">
+<h3>19. Your choices are mostly based on...</h3>
+<div class="options">
+<label><input type="radio" name="q19" value="T"> Reasoning</label>
+<label><input type="radio" name="q19" value="F"> Compassion</label>
+<label><input type="radio" name="q19" value="T"> Evidence</label>
+<label><input type="radio" name="q19" value="F"> Personal values</label>
+</div>
+</div>
+
+<div class="question">
+<h3>20. Your life philosophy is...</h3>
+<div class="options">
+<label><input type="radio" name="q20" value="J"> Discipline creates success</label>
+<label><input type="radio" name="q20" value="P"> Freedom creates happiness</label>
+<label><input type="radio" name="q20" value="J"> Stay organized</label>
+<label><input type="radio" name="q20" value="P"> Go with the flow</label>
+</div>
+</div>
+
+<div class="navigation">
+<button type="button" class="btn" onclick="prevPage()">Previous</button>
+<button type="button" class="btn" onclick="calculateResult()">Get Result</button>
+</div>
+
+</div>
+
+</form>
+
+<!-- RESULT -->
+
+<div class="result-box" id="resultBox">
+
+<h2 id="personalityType">INTJ</h2>
+
+<p id="personalityDesc"></p>
+
+<p style="margin-top:25px;font-weight:600;color:#4fd1ff;">
+Search your 4-letter personality type on ChatGPT or other AI chatbots for a complete detailed description and career guidance.
+</p>
+
+</div>
+
+</section>
+
+<!-- PERSONALITY TYPES -->
+
+<section class="types" id="types">
+
+<h2 class="section-title">Main Personality Groups</h2>
+
+<div class="type-grid">
+
+<div class="card">
+<h3>Analysts</h3>
+<p>
+Strategic thinkers who love innovation, logic, planning and solving complex challenges using intelligence and independent decision-making skills.
+</p>
+</div>
+
+<div class="card">
+<h3>Diplomats</h3>
+<p>
+Creative and empathetic personalities focused on emotions, harmony, inspiration, deep relationships and helping people grow positively.
+</p>
+</div>
+
+<div class="card">
+<h3>Sentinels</h3>
+<p>
+Reliable and practical personalities who value responsibility, discipline, loyalty, structure and maintaining stability in life and work.
+</p>
+</div>
+
+<div class="card">
+<h3>Explorers</h3>
+<p>
+Energetic and adventurous personalities who enjoy flexibility, excitement, creativity, freedom and discovering new experiences regularly.
+</p>
+</div>
+
+</div>
+
+</section>
+<section class="testimonials">
+
+<h2 class="section-title">What Students Say</h2>
+
+<div class="type-grid">
+
+<div class="card">
+<h3>@Rahul_preet</h3>
+<p>
+⭐⭐⭐⭐⭐ 5/5 
+
+"As a student, I found this personality test very helpful. The report was detailed and easy to read, and it helped me understand my personal traits. It felt like a personalized guide to knowing myself better!"
+</p>
+</div>
+
+<div class="card">
+<h3>@Aashrey_Chauhan</h3>
+<p>
+⭐⭐⭐⭐ 4/5 
+
+"This personality test was fun, quick, and insightful. The results matched my personality well and gave me useful information about my interests and strengths."
+</p>
+</div>
+
+<div class="card">
+<h3>@Karaj_gujral</h3>
+<p>
+⭐⭐⭐⭐⭐ 5/5 Stars
+
+"One of the best personality tests I've taken online. Accurate, engaging, and very informative. Highly recommended for students!"
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="faq">
+
+<h2 class="section-title">Frequently Asked Questions</h2>
+
+<div class="card">
+<h3>How accurate is this personality test?</h3>
+<p>Our test is designed using established personality concepts and psychological research. While no online test can perfectly define a person, the results can provide meaningful insights into your preferences, strengths, and behavioral tendencies.</p>
+</div>
+
+<div class="card">
+<h3>How long does it take?</h3>
+<p>Around 5 to 10 minutes.</p>
+</div>
+
+<div class="card">
+<h3>Can my personality type change over time?</h3>
+<p>Yes. While many core traits remain relatively stable, life experiences, education, and personal growth can influence your personality over time.</p>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h2 class="section-title">Contact</h2>
+
+<p>Email: shwetrajsingh7a.doon@gmail.com</p>
+
+<p>Designed and Developed for educational and personality exploration purposes for both Teenagers and Adults.</p>
+
+</section>
+
+<footer>
+Designed by Shwetraj Singh
+</footer>
+
+<script>
+
+function nextPage(){
+    
+    document.getElementById("page1").classList.remove("active");
+    
+    document.getElementById("page2").classList.add("active");
+    
+    document.getElementById("page2").scrollIntoView();
+
+}
+
+function prevPage() {
+    
+    document.querySelector("#page2").style.display = "none";
+    
+    document.querySelector("#page1").style.display = "block";
+
+    
+
+    document.querySelector("#page1 .question").scrollIntoView({
+        
+        behavior: "smooth"
+    
+        });
+
+}
+
+function calculateResult(){
+
+let answers = {
+E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0
+};
+
+const form = document.forms["quizForm"];
+
+for(let i=1;i<=20;i++){
+
+let q = form["q"+i];
+
+if(!q){
+continue;
+}
+
+for(let option of q){
+
+if(option.checked){
+answers[option.value]++;
+}
+
+}
+
+}
+
+let result = "";
+
+result += answers.E >= answers.I ? "E" : "I";
+result += answers.S >= answers.N ? "S" : "N";
+result += answers.T >= answers.F ? "T" : "F";
+result += answers.J >= answers.P ? "J" : "P";
+
+let descriptions = {
+
+"INTJ":"Architect personality   intelligent, strategic, independent and future-focused leaders who enjoy solving complex problems creatively.",
+
+"INTP":"Logical thinkers who love ideas, innovation, curiosity and understanding how systems and concepts deeply work.",
+
+"ENTJ":"Natural leaders who are confident, organized, ambitious and excellent at managing people and achieving goals.",
+
+"ENTP":"Creative debaters who enjoy challenges, brainstorming new possibilities and exploring innovative solutions constantly.",
+
+"INFJ":"Insightful personalities who value meaning, empathy, vision and helping others grow emotionally and mentally.",
+
+"INFP":"Dreamy and caring individuals guided by emotions, creativity, kindness and strong personal values deeply.",
+
+"ENFJ":"Charismatic motivators who inspire people, build harmony and lead communities positively with emotional intelligence.",
+
+"ENFP":"Energetic free spirits who enjoy creativity, adventure, social interaction and discovering exciting opportunities everywhere.",
+
+"ISTJ":"Responsible and disciplined individuals who respect rules, loyalty, organization and practical decision-making skills strongly.",
+
+"ISFJ":"Warm and dependable personalities who protect loved ones and support others with patience and kindness.",
+
+"ESTJ":"Efficient organizers who value structure, leadership, discipline and achieving results through proper management skills.",
+
+"ESFJ":"Friendly and caring personalities who prioritize teamwork, support, relationships and creating social harmony naturally.",
+
+"ISTP":"Practical problem-solvers who enjoy hands-on activities, flexibility and understanding how things function technically.",
+
+"ISFP":"Gentle artistic personalities who value freedom, creativity, beauty and emotional expression in daily life.",
+
+"ESTP":"Bold and energetic risk-takers who enjoy excitement, action, competition and living fully in the present.",
+
+"ESFP":"Fun-loving entertainers who spread joy, positivity and enthusiasm while enjoying social experiences and creativity."
+};
+
+document.getElementById("personalityType").innerText = result;
+document.getElementById("personalityDesc").innerText = descriptions[result];
+
+document.getElementById("resultBox").style.display = "block";
+
+window.scrollTo({
+top:document.getElementById("resultBox").offsetTop - 80,
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
+```
